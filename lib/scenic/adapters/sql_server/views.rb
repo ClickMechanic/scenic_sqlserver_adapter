@@ -32,7 +32,9 @@ module Scenic
         end
 
         def extract_definition(result)
-          result['definition'].strip.sub(/\A.*#{result['name']}\W*AS\s*/, '')
+          ViewDefinition.body(result['definition'])
+        rescue ViewDefinition::UnrecognizedError => error
+          raise ViewDefinition::UnrecognizedError, "#{error.message} (view #{result['name']})"
         end
       end
       
