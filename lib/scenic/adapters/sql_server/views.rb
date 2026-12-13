@@ -15,11 +15,14 @@ module Scenic
 
         attr_reader :connection
 
+        # Views are dumped and recreated by bare name, which resolves to the
+        # login's default schema, so views in any other schema must be skipped.
         def views_from_sql_server
           connection.exec_query(<<~SQL)
             SELECT v.name, sm.definition
             FROM sys.views v
               INNER JOIN sys.sql_modules sm ON v.object_id = sm.object_id
+            WHERE v.schema_id = SCHEMA_ID()
           SQL
         end
 
