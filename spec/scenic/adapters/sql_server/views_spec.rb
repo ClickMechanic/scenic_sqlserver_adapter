@@ -14,6 +14,7 @@ module Scenic
           SELECT v.name, sm.definition
           FROM sys.views v
             INNER JOIN sys.sql_modules sm ON v.object_id = sm.object_id
+          WHERE v.schema_id = SCHEMA_ID()
         SQL
       }
       
