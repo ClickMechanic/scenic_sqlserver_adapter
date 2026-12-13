@@ -24,7 +24,7 @@ module Scenic
         end
 
         def to_scenic_view(result)
-          Scenic::View.new(
+          View.new(
             name: result['name'],
             definition: extract_definition(result),
             materialized: false,
